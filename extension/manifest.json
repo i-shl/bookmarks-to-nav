@@ -3,7 +3,6 @@
   "name": "书签导航新标签页",
   "version": "1.0.0",
   "description": "在新标签页中用一个搜索框 + 书签导航管理你的所有收藏，支持无限层级目录。",
-  "default_locale": "zh_CN",
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },
