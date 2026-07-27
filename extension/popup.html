@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; width: 280px; margin: 0; padding: 0; background: #faf8f5; color: #1e1e1e; }
+  .header { padding: 14px 16px; border-bottom: 1px solid #e6dfd3; display: flex; align-items: center; gap: 8px; }
+  .header .logo { font-size: 18px; }
+  .header h1 { font-size: 14px; font-weight: 600; margin: 0; flex: 1; }
+  .body { padding: 14px 16px; }
+  .status { font-size: 12px; color: #7a756f; margin-bottom: 12px; line-height: 1.5; padding: 8px 10px; background: #f2eee6; border-radius: 6px; }
+  .status .count { color: #c2593f; font-weight: 600; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 9px 12px; margin-bottom: 8px; border: 1px solid #e6dfd3; background: #fff; color: #1e1e1e; border-radius: 6px; font-size: 13px; cursor: pointer; transition: all 0.15s ease; font-family: inherit; }
+  .btn:hover { border-color: #c2593f; background: #faf8f5; }
+  .btn.primary { background: #c2593f; color: #fff; border-color: #c2593f; }
+  .btn.primary:hover { opacity: 0.85; background: #c2593f; }
+  .file-label { display: flex; }
+  .file-label input { display: none; }
+  .divider { height: 1px; background: #e6dfd3; margin: 10px 0; }
+  .hint { font-size: 11px; color: #7a756f; margin-top: 8px; line-height: 1.4; }
+  .footer { padding: 8px 16px; border-top: 1px solid #e6dfd3; font-size: 11px; color: #7a756f; text-align: center; }
+</style>
+</head>
+<body>
+<div class="header">
+  <span class="logo">🔖</span>
+  <h1>书签导航</h1>
+</div>
+<div class="body">
+  <div class="status" id="status">正在加载...</div>
+  <button class="btn primary" id="openNewTab">打开新标签页</button>
+  <div class="divider"></div>
+  <button class="btn" id="importBrowser">📥 从浏览器读取书签</button>
+  <label class="btn file-label">
+    📄 上传 HTML 文件
+    <input type="file" id="htmlFile" accept=".html,.htm">
+  </label>
+  <p class="hint">导入后书签将保存在本地，打开新标签页即可看到。</p>
+</div>
+<div class="footer">bookmarks-to-nav · 新标签页扩展</div>
+<script src="popup.js"></script>
+</body>
+</html>

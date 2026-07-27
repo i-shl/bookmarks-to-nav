@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>书签导航</title>
+<link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+<div class="overlay" id="overlay"></div>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head">
+      <span class="logo">🔖</span>
+      <span style="flex:1">我的书签</span>
+      <button class="close-btn" id="closeBtn" title="关闭">×</button>
+    </div>
+    <div class="tree" id="tree">
+      <div class="empty-hint">
+        <div class="big">📚</div>
+        <p>还没有书签</p>
+        <button class="import-btn" id="emptyImportBtn">导入书签</button>
+      </div>
+    </div>
+  </aside>
+  <main class="main" id="main">
+    <div class="top-bar">
+      <button class="menu-btn" id="menuBtn" title="目录">☰</button>
+      <div class="crumbs-text" id="crumbsText">我的书签</div>
+      <div class="search-wrapper">
+        <input type="text" id="searchInput" placeholder="搜索书签..." autocomplete="off">
+        <span class="search-icon">🔍</span>
+        <button class="clear-search" id="clearSearch" title="清除">×</button>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="切换主题">🌙</button>
+      <button class="import-toggle" id="importToggle" title="导入书签">📥</button>
+    </div>
+
+    <!-- 网页搜索框（在书签展示区上方） -->
+    <div class="web-search-bar" id="webSearchBar">
+      <div class="web-search-wrapper">
+        <select id="searchEngineSelect" class="engine-select" title="选择搜索引擎">
+          <option value="google">Google</option>
+          <option value="bing">Bing</option>
+          <option value="duckduckgo">DuckDuckGo</option>
+          <option value="baidu">Baidu</option>
+          <option value="brave">Brave</option>
+        </select>
+        <input type="text" id="webSearchInput" placeholder="使用 Google 搜索网页..." autocomplete="off">
+        <button id="webSearchBtn" class="web-search-btn" title="搜索">🔍</button>
+      </div>
+    </div>
+
+    <div class="welcome" id="welcome">
+      <div class="big">🔖</div>
+      <h1>我的书签导航</h1>
+      <p style="margin-top:8px">点击左侧目录树查看分类书签，或在上方搜索框搜索网页</p>
+      <p style="font-size:12px;opacity:0.8;margin-top:6px" id="welcomeStats"></p>
+      <button class="import-btn" id="welcomeImportBtn" style="margin-top:18px">📥 导入书签</button>
+    </div>
+
+    <div class="panels" id="panels"></div>
+
+    <section class="panel" id="searchPanel">
+      <div class="panel-header">
+        <h2>搜索结果</h2>
+        <span class="search-count" id="searchCount">共找到 0 个结果</span>
+      </div>
+      <div class="grid" id="searchGrid"></div>
+    </section>
+  </main>
+</div>
+
+<!-- 导入弹窗 -->
+<div class="modal" id="importModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>导入书签</h2>
+      <button class="modal-close" id="modalClose">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="import-option">
+        <div class="import-option-icon">🌐</div>
+        <div class="import-option-text">
+          <h3>从浏览器读取</h3>
+          <p>直接读取本浏览器的书签（无需手动导出）</p>
+        </div>
+        <button class="import-btn" id="importFromBrowserBtn">读取</button>
+      </div>
+      <div class="import-divider"><span>或</span></div>
+      <div class="import-option">
+        <div class="import-option-icon">📄</div>
+        <div class="import-option-text">
+          <h3>上传书签 HTML 文件</h3>
+          <p>从 Chrome 书签管理器导出 HTML 后上传</p>
+        </div>
+        <label class="import-btn file-label">
+          选择文件
+          <input type="file" id="htmlFileInput" accept=".html,.htm" hidden>
+        </label>
+      </div>
+      <div class="import-status" id="importStatus"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/parser.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/web-search.js"></script>
+<script src="js/newtab.js"></script>
+</body>
+</html>
