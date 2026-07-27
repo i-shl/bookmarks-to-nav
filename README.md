@@ -1,6 +1,6 @@
 # bookmarks-to-nav
 
-> Convert browser bookmarks into a beautiful local navigation page with **unlimited nested folders**. One-click convert, one-click restore.
+> Convert browser bookmarks into a beautiful navigation page — dual-mode: a zero-dependency Python script (single static HTML) + a Chrome extension (new tab). Unlimited hierarchy, one-click convert & restore.
 
 English | [中文](README.zh-CN.md)
 
@@ -60,10 +60,10 @@ This project doesn't try to be a complex bookmark management platform. Instead, 
 ## 📸 Preview
 
 ### Original bookmark file
-![Original bookmarks](bookmarks_2026_7_14.png)
+![Original bookmarks](html-converter/bookmarks_2026_7_14.png)
 
 ### Converted navigation page
-![Converted navigation page](bookmarks_beautified.png)
+![Converted navigation page](html-converter/bookmarks_beautified.png)
 
 ### Light mode
 Warm paper background + terracotta highlights
@@ -78,15 +78,18 @@ Carbon black + soft orange highlights
 ### Option 1: Double-click to run (Windows)
 
 1. Export bookmarks from browser (Chrome: Bookmark manager -> `...` -> Export bookmarks)
-2. Place the exported `bookmarks_*.html` in the same directory as the script
-3. Double-click `bookmarks-to-nav.bat`
-4. Open the generated `bookmarks_beautified.html` to browse
+2. Place the exported `bookmarks_*.html` in the `html-converter/` directory
+3. Double-click `html-converter/bookmarks-to-nav.bat`
+4. Open the generated `html-converter/bookmarks_beautified.html` to browse
 
 ### Option 2: Command line (cross-platform)
 
 Works on **Windows, macOS, Linux**:
 
 ```bash
+# Enter the html-converter directory first
+cd html-converter
+
 # Convert bookmarks (auto-detect latest file)
 python3 convert_bookmarks.py
 
@@ -99,22 +102,38 @@ python3 restore_bookmarks.py bookmarks_beautified.html bookmarks_restored.html
 
 > Note: macOS/Linux users please ensure Python 3 is installed and use the `python3` command
 
+### Option 3: Chrome extension (new tab override)
+
+1. Open Chrome and navigate to `chrome://extensions/`
+2. Enable "Developer mode" (top right toggle)
+3. Click "Load unpacked" and select the `extension/` directory
+4. Open a new tab — the bookmark navigation page will appear
+5. Click the extension icon to import bookmarks (from browser or upload HTML file)
+
 ---
 
 ## Project Structure
 
 ```
 bookmarks-to-nav/
-├── bookmarks_2026_7_14.html          # Sample bookmark file
-├── bookmarks_2026_7_14.png           # Original bookmark screenshot
-├── bookmarks_beautified.html          # Generated navigation page
-├── bookmarks_beautified.png           # Navigation page screenshot
-├── convert_bookmarks.py               # bookmarks -> navigation page
-├── restore_bookmarks.py               # navigation page -> bookmarks
-├── bookmarks-to-nav.bat               # Windows one-click convert
-├── nav-to-bookmarks.bat               # Windows one-click restore
-├── README.md                          # Project description (English)
-└── README.zh-CN.md                    # Project description (Chinese)
+├── extension/                        # Chrome extension (new tab override)
+│   ├── icons/                        # Extension icons
+│   ├── js/                           # newtab logic (parser / storage / search)
+│   ├── manifest.json
+│   ├── newtab.html / newtab.css
+│   └── popup.html / popup.js
+├── html-converter/                   # Python script: static HTML conversion
+│   ├── bookmarks_2026_7_14.html      # Sample bookmark file
+│   ├── bookmarks_2026_7_14.png       # Original bookmark screenshot
+│   ├── bookmarks_beautified.html     # Generated navigation page
+│   ├── bookmarks_beautified.png      # Navigation page screenshot
+│   ├── bookmarks_restored.html       # Restored bookmark file
+│   ├── convert_bookmarks.py          # bookmarks -> navigation page
+│   ├── restore_bookmarks.py          # navigation page -> bookmarks
+│   ├── bookmarks-to-nav.bat          # Windows one-click convert
+│   └── nav-to-bookmarks.bat          # Windows one-click restore
+├── README.md                         # Project description (English)
+└── README.zh-CN.md                   # Project description (Chinese)
 ```
 
 ---

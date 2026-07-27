@@ -1,6 +1,6 @@
 # bookmarks-to-nav
 
-> 将浏览器导出的书签转换为高颜值导航页，保留**无限层级目录嵌套**，一键转换，一键还原。
+> 将浏览器书签转换为高颜值导航页 —— 双形态：零依赖 Python 脚本（单文件静态 HTML）+ Chrome 扩展（新标签页）。保留无限层级目录，一键转换一键还原。
 
 [English](README.md) | 中文
 
@@ -60,10 +60,10 @@ Chrome 能保存，但是保存的 HTML 不好用；想转换成导航页面，�
 ## 📸 预览
 
 ### 原始书签文件
-![原始书签](bookmarks_2026_7_14.png)
+![原始书签](html-converter/bookmarks_2026_7_14.png)
 
 ### 转换后的导航页
-![转换后的导航页](bookmarks_beautified.png)
+![转换后的导航页](html-converter/bookmarks_beautified.png)
 
 ### 浅色模式
 暖色纸质底色 + 陶土色高亮
@@ -78,15 +78,18 @@ Chrome 能保存，但是保存的 HTML 不好用；想转换成导航页面，�
 ### 方案 1：双击运行（Windows）
 
 1. 从浏览器导出书签（Chrome：书签管理器 -> `...` -> 导出书签）
-2. 将导出的 `bookmarks_*.html` 放到脚本同级目录
-3. 双击运行 `bookmarks-to-nav.bat`
-4. 打开生成的 `bookmarks_beautified.html` 即可浏览
+2. 将导出的 `bookmarks_*.html` 放到 `html-converter/` 目录下
+3. 双击运行 `html-converter/bookmarks-to-nav.bat`
+4. 打开生成的 `html-converter/bookmarks_beautified.html` 即可浏览
 
 ### 方案 2：命令行（跨平台）
 
 适用于 **Windows、macOS、Linux**：
 
 ```bash
+# 先进入 html-converter 目录
+cd html-converter
+
 # 转换书签（自动检测最新文件）
 python3 convert_bookmarks.py
 
@@ -99,22 +102,38 @@ python3 restore_bookmarks.py bookmarks_beautified.html bookmarks_restored.html
 
 > 注意：macOS/Linux 用户请确保已安装 Python 3 并使用 `python3` 命令
 
+### 方案 3：Chrome 扩展（新标签页）
+
+1. 打开 Chrome，进入 `chrome://extensions/`
+2. 开启右上角"开发者模式"
+3. 点击"加载已解压的扩展程序"，选择 `extension/` 目录
+4. 打开新标签页，书签导航页即出现
+5. 点击扩展图标可导入书签（从浏览器读取或上传 HTML 文件）
+
 ---
 
 ## 项目结构
 
 ```
 bookmarks-to-nav/
-├── bookmarks_2026_7_14.html          # 示例书签文件
-├── bookmarks_2026_7_14.png           # 原始书签截图
-├── bookmarks_beautified.html          # 生成的导航页
-├── bookmarks_beautified.png           # 导航页截图
-├── convert_bookmarks.py               # 书签 -> 导航页
-├── restore_bookmarks.py               # 导航页 -> 书签
-├── bookmarks-to-nav.bat               # Windows 一键转换
-├── nav-to-bookmarks.bat               # Windows 一键还原
-├── README.md                          # 项目说明（英文）
-└── README.zh-CN.md                    # 项目说明（中文）
+├── extension/                        # Chrome 插件（新标签页）
+│   ├── icons/                        # 插件图标
+│   ├── js/                           # 新标签页逻辑（解析 / 存储 / 搜索）
+│   ├── manifest.json
+│   ├── newtab.html / newtab.css
+│   └── popup.html / popup.js
+├── html-converter/                   # Python 脚本：静态 HTML 转换
+│   ├── bookmarks_2026_7_14.html      # 示例书签文件
+│   ├── bookmarks_2026_7_14.png       # 原始书签截图
+│   ├── bookmarks_beautified.html     # 生成的导航页
+│   ├── bookmarks_beautified.png      # 导航页截图
+│   ├── bookmarks_restored.html       # 还原后的书签文件
+│   ├── convert_bookmarks.py          # 书签 -> 导航页
+│   ├── restore_bookmarks.py          # 导航页 -> 书签
+│   ├── bookmarks-to-nav.bat          # Windows 一键转换
+│   └── nav-to-bookmarks.bat          # Windows 一键还原
+├── README.md                         # 项目说明（英文）
+└── README.zh-CN.md                   # 项目说明（中文）
 ```
 
 ---

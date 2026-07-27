@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>书签导航</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fira+Mono&family=Inter:wght@400;500;600;700&display=swap');
 
@@ -87,6 +88,26 @@ body{font-family:var(--font-sans);background:var(--bg-app);color:var(--text-main
   font-size:14px;cursor:pointer;display:none;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%}
 .clear-search:hover{color:var(--text-main)}
 
+/* 网页搜索框（在书签展示区上方） */
+.web-search-bar{flex-shrink:0;padding:18px 32px 14px;border-bottom:1px solid var(--border-color);
+  display:flex;justify-content:center;background:var(--bg-app);transition:background 0.3s, border-color 0.3s}
+.web-search-wrapper{position:relative;display:flex;align-items:center;width:100%;max-width:680px;
+  background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);
+  overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.02);transition:all 0.15s ease}
+.web-search-wrapper:focus-within{border-color:var(--primary-color);box-shadow:0 0 0 3px var(--bg-active)}
+.engine-select{appearance:none;-webkit-appearance:none;background:transparent;border:none;border-right:1px solid var(--border-color);
+  padding:10px 28px 10px 14px;font-size:13px;font-family:var(--font-sans);color:var(--text-main);
+  cursor:pointer;outline:none;flex-shrink:0;font-weight:500;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'><path fill='%237a756f' d='M2 4l3 3 3-3z'/></svg>");
+  background-repeat:no-repeat;background-position:right 10px center}
+.engine-select option{background:var(--bg-card);color:var(--text-main)}
+#webSearchInput{flex:1;padding:11px 14px;font-size:14px;border:none;background:transparent;
+  color:var(--text-main);outline:none;font-family:var(--font-sans)}
+#webSearchInput::placeholder{color:var(--text-muted)}
+.web-search-btn{border:none;background:var(--primary-color);color:#fff;width:48px;height:100%;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:15px;transition:opacity 0.15s ease;flex-shrink:0}
+.web-search-btn:hover{opacity:0.85}
+
 .theme-toggle{background:transparent;border:1px solid var(--border-color);border-radius:var(--radius-md);
   width:32px;height:32px;cursor:pointer;display:flex;align-items:center;justify-content:center;
   color:var(--text-main);font-size:14px;transition:all 0.15s ease}
@@ -150,6 +171,8 @@ body{font-family:var(--font-sans);background:var(--bg-app);color:var(--text-main
   .close-btn{display:flex;width:32px;height:32px;font-size:20px}
   .top-bar{padding:0 16px}
   .search-wrapper{max-width:170px}
+  .web-search-bar{padding:14px 16px}
+  .engine-select{padding:10px 24px 10px 10px;font-size:12px}
   .panel{padding:16px}
   .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
   .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.3);z-index:1001}
@@ -162,7 +185,7 @@ body{font-family:var(--font-sans);background:var(--bg-app);color:var(--text-main
 <div class="app">
   <aside class="sidebar" id="sidebar">
     <div class="side-head">
-      <span class="logo">🔖</span>
+      <img class="logo" src="data:image/png;base64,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" alt="logo" style="width:18px;height:18px">
       <span style="flex:1">我的书签</span>
       <button class="close-btn" id="closeBtn">×</button>
     </div>
@@ -179,9 +202,24 @@ body{font-family:var(--font-sans);background:var(--bg-app);color:var(--text-main
       </div>
       <button class="theme-toggle" id="themeToggle" title="切换主题">🌙</button>
     </div>
-    
+
+    <!-- 网页搜索框（在书签展示区上方） -->
+    <div class="web-search-bar" id="webSearchBar">
+      <div class="web-search-wrapper">
+        <select id="searchEngineSelect" class="engine-select" title="选择搜索引擎">
+          <option value="google">Google</option>
+          <option value="bing">Bing</option>
+          <option value="duckduckgo">DuckDuckGo</option>
+          <option value="brave">Brave</option>
+          <option value="baidu">Baidu</option>
+        </select>
+        <input type="text" id="webSearchInput" placeholder="使用 Google 搜索网页..." autocomplete="off">
+        <button id="webSearchBtn" class="web-search-btn" title="搜索">🔍</button>
+      </div>
+    </div>
+
     <div class="welcome" id="welcome">
-      <div class="big">🔖</div>
+      <img class="big" src="data:image/png;base64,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" alt="logo" style="width:48px;height:48px">
       <h1>我的书签导航</h1>
       <p style="margin-top:8px">点击左侧目录树查看分类书签</p>
       <p style="font-size:12px;opacity:0.8;margin-top:6px;font-family:var(--font-mono)">共收录 865 个书签 · 导出日期 2026-07-27</p>
@@ -219,6 +257,55 @@ if(themeToggle) {
     var newTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     setTheme(newTheme);
   });
+}
+
+// 网页搜索栏
+var ENGINES = {
+  google: { name: 'Google', url: 'https://www.google.com/search?q=' },
+  bing: { name: 'Bing', url: 'https://www.bing.com/search?q=' },
+  duckduckgo: { name: 'DuckDuckGo', url: 'https://duckduckgo.com/?q=' },
+  baidu: { name: 'Baidu', url: 'https://www.baidu.com/s?wd=' },
+  brave: { name: 'Brave', url: 'https://search.brave.com/search?q=' }
+};
+var DEFAULT_ENGINE = 'google';
+var engineSelect = document.getElementById('searchEngineSelect');
+var webSearchInput = document.getElementById('webSearchInput');
+var webSearchBtn = document.getElementById('webSearchBtn');
+
+function updateWebPlaceholder() {
+  if (!webSearchInput || !engineSelect) return;
+  var engine = ENGINES[engineSelect.value] || ENGINES[DEFAULT_ENGINE];
+  webSearchInput.setAttribute('placeholder', '使用 ' + engine.name + ' 搜索网页...');
+}
+
+function performWebSearch() {
+  var query = (webSearchInput.value || '').trim();
+  if (!query) return;
+  var engine = ENGINES[engineSelect.value] || ENGINES[DEFAULT_ENGINE];
+  // ponytail: 静态 HTML 没有 chrome.tabs，直接 window.open 新标签页打开
+  window.open(engine.url + encodeURIComponent(query), '_blank');
+}
+
+if (engineSelect && webSearchInput && webSearchBtn) {
+  // 恢复上次选择的搜索引擎（替代 chrome.storage）
+  var savedEngine = localStorage.getItem('webSearchEngine');
+  if (savedEngine && ENGINES[savedEngine]) engineSelect.value = savedEngine;
+  updateWebPlaceholder();
+
+  engineSelect.addEventListener('change', function() {
+    updateWebPlaceholder();
+    localStorage.setItem('webSearchEngine', engineSelect.value);
+    webSearchInput.focus();
+  });
+
+  webSearchInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' || e.keyCode === 13) {
+      e.preventDefault();
+      performWebSearch();
+    }
+  });
+
+  webSearchBtn.addEventListener('click', performWebSearch);
 }
 
 // 文件夹切换
